@@ -68,3 +68,7 @@ if ( ! defined( 'MGMIT_OFFER_SWPM_BUTTON_ID' ) ) {
 if ( ! defined( 'MGMIT_OFFER_CODE_DAYS' ) ) {
     define( 'MGMIT_OFFER_CODE_DAYS', 60 );
 }
+/** Copia oculta (BCC) del email que lleva el código de la oferta. Vacío = sin copia. */
+if ( ! defined( 'MGMIT_OFFER_EMAIL_BCC' ) ) {
+    define( 'MGMIT_OFFER_EMAIL_BCC', 'info@megemit.org' );
+}

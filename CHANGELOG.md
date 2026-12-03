@@ -18,6 +18,13 @@ Registro único de todas las modificaciones técnicas del proyecto (tema, plugin
 - **Cambio:** nuevo `inc/woocommerce/offer-promo-code.php` (cargado desde `loader.php`) y constantes `MGMIT_OFFER_*` en `config.php`. Genera en `woocommerce_order_status_completed` (prioridad 5, antes del email), idempotente por meta de pedido, reintenta si el código existe, claves/modo test-live tomados del botón SWPM. Email en alemán, nota de pedido y dato en la ficha del pedido.
 - **Configurado:** botón SWPM 21962 y cupón live `gvD4JM9w`. **Validado:** pedido de prueba genera el código en Stripe y el email lo incluye. **Pendiente:** `MGMIT_OFFER_STRIPE_COUPON_TEST` (solo si se quiere usar el modo sandbox); activar «Allow Promotion Codes» en el botón; marcar el producto como «Vender individualmente»; probar en modo test (código válido, reutilizado, caducado).
 
+## 2026-12-03
+
+### basel-child — Oferta 23510: nuevo texto del email, año automático y copia a info@megemit.org
+
+- **Texto del email** (`offer-promo-code.php`): «Ihr persönlicher Gutschein-Code für die Mitgliedschaft» + código + «Gültig bis … kostenfrei zu aktivieren». El año de la membresía se calcula solo (año de la caducidad del código = compra + `MGMIT_OFFER_CODE_DAYS`).
+- **Copia BCC** del email «pedido completado» a `info@megemit.org` (`MGMIT_OFFER_EMAIL_BCC` en `config.php`), solo en pedidos con código de la oferta.
+
 ## 2026-11-23
 
 ### basel-child — Pedidos gratuitos se completan al instante (pendiente de validar)
