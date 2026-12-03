@@ -140,19 +140,32 @@ function mgmit_offer_email_block( $order, $sent_to_admin = false, $plain_text = 
         return;
     }
     $date = wp_date( 'd.m.Y', $expires );
+    $year = wp_date( 'Y', $expires ); // Año de la membresía gratuita: el de la caducidad del código (compra + MGMIT_OFFER_CODE_DAYS).
 
     if ( $plain_text ) {
-        echo "\nIhr persönlicher Aktionscode: " . $code . "\nGültig bis: " . $date . "\n";
-        echo "Geben Sie den Code beim Abschluss Ihrer Mitgliedschaft im Feld \"Aktionscode\" ein. Der Code ist nur einmal einlösbar.\n";
+        echo "\nIhr persönlicher Gutschein-Code für die Mitgliedschaft\n\n" . $code . "\n\n";
+        echo "Gültig bis " . $date . ". Geben Sie den Code beim Abschluss Ihrer Mitgliedschaft im Feld „Aktionscode” ein, um die Mitgliedschaft für " . $year . " kostenfrei zu aktivieren.\n";
         return;
     }
     ?>
     <div style="margin:0 0 30px;padding:20px;border:2px dashed #999;text-align:center;">
-        <p style="margin:0 0 8px;"><strong>Ihr persönlicher Aktionscode</strong></p>
+        <p style="margin:0 0 8px;"><strong>Ihr persönlicher Gutschein-Code für die Mitgliedschaft</strong></p>
         <p style="margin:0 0 8px;font-size:24px;letter-spacing:2px;"><strong><?php echo esc_html( $code ); ?></strong></p>
-        <p style="margin:0;">Gültig bis <?php echo esc_html( $date ); ?>. Geben Sie den Code beim Abschluss Ihrer Mitgliedschaft im Feld „Aktionscode“ ein. Der Code ist nur einmal einlösbar.</p>
+        <p style="margin:0;">Gültig bis <?php echo esc_html( $date ); ?>. Geben Sie den Code beim Abschluss Ihrer Mitgliedschaft im Feld „Aktionscode” ein, um die Mitgliedschaft für <?php echo esc_html( $year ); ?> kostenfrei zu aktivieren.</p>
     </div>
     <?php
+}
+
+/** Copia (BCC) a MGMIT_OFFER_EMAIL_BCC solo del email de cliente que lleva el código. */
+add_filter( 'woocommerce_email_headers', 'mgmit_offer_email_bcc', 20, 3 );
+function mgmit_offer_email_bcc( $headers, $email_id, $order ) {
+    if ( 'customer_completed_order' !== $email_id || ! $order instanceof WC_Order || ! MGMIT_OFFER_EMAIL_BCC ) {
+        return $headers;
+    }
+    if ( ! $order->get_meta( MGMIT_OFFER_META_CODE ) || ! is_email( MGMIT_OFFER_EMAIL_BCC ) ) {
+        return $headers;
+    }
+    return rtrim( (string) $headers, "\r\n" ) . "\r\nBcc: " . MGMIT_OFFER_EMAIL_BCC . "\r\n";
 }
 
 /** Código visible en la ficha del pedido (admin). */
