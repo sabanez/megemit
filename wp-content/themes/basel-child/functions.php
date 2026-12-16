@@ -304,7 +304,7 @@ function helpmi_function(){
 	if ( get_query_var('termin') ) {
 		$termin = '&termin='.get_query_var('termin');
 	}
-	$Ausgabe = '<iframe id="superFrame" src="'.MGMIT_HELPMI_URL.'/de/buchen?user='.urlencode($current_user->user_login).'&ts='.$timestamp.'&sig='.$sig.$termin.'" style="width: 100%; border: none;" scrolling="no" height="100"></iframe>
+	$Ausgabe = '<iframe id="superFrame" src="'.MGMIT_HELPMI_URL.'/de/buchen?user='.urlencode($current_user->user_login).'&ts='.$timestamp.'&sig='.$sig.$termin.'" style="width: 100%; border: none;min-height:300px; height:100%;" scrolling="no" ></iframe>
 <script type="text/javascript">
   window.addEventListener(\'message\', function(e) {
     switch(e.data[0]) {
