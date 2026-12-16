@@ -42,3 +42,6 @@ require_once __DIR__ . '/autocomplete-card.php';
 
 // Oferta: código promocional único de Stripe al comprar el producto de oferta.
 require_once __DIR__ . '/offer-promo-code.php';
+
+// Adjunta el PDF de condiciones (AGB) a todos los emails de cliente de WooCommerce.
+require_once __DIR__ . '/email-agb-attachment.php';

@@ -72,3 +72,11 @@ if ( ! defined( 'MGMIT_OFFER_CODE_DAYS' ) ) {
 if ( ! defined( 'MGMIT_OFFER_EMAIL_BCC' ) ) {
     define( 'MGMIT_OFFER_EMAIL_BCC', 'info@megemit.org' );
 }
+
+/**
+ * PDF de condiciones (AGB) que se adjunta a todos los emails de cliente de
+ * WooCommerce. Ruta relativa a la carpeta base de uploads. Ver email-agb-attachment.php.
+ */
+if ( ! defined( 'MGMIT_AGB_ATTACHMENT_FILE' ) ) {
+    define( 'MGMIT_AGB_ATTACHMENT_FILE', 'AGB_MeGeMIT_BG_20241023.pdf' );
+}

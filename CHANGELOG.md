@@ -10,6 +10,14 @@ Registro único de todas las modificaciones técnicas del proyecto (tema, plugin
 
 ---
 
+## 2026-12-09
+
+### basel-child — Adjunto AGB en los emails de cliente de WooCommerce
+
+- **Objetivo:** todos los emails de WooCommerce que recibe el cliente llevan adjunto `uploads/AGB_MeGeMIT_BG_20241023.pdf`, junto a la factura.
+- **Cambio:** nuevo `inc/woocommerce/email-agb-attachment.php` (cargado desde `loader.php`), filtro `woocommerce_email_attachments` con prioridad 100 (después del plugin de facturas, 99). Solo emails de cliente (`is_customer_email()`); sin duplicados; si falta el fichero, `error_log` y el email se envía igualmente. Constante `MGMIT_AGB_ATTACHMENT_FILE` en `config.php`.
+- **Pendiente:** validar con un pedido de prueba (adjunto presente en el email de cliente y ausente en el de admin).
+
 ## 2026-11-24
 
 ### basel-child — Oferta: código promocional único de Stripe al comprar el producto 23510 (validado con pedido de prueba)
