@@ -307,9 +307,10 @@ function helpmi_function(){
 	$Ausgabe = '<iframe id="superFrame" src="'.MGMIT_HELPMI_URL.'/de/buchen?user='.urlencode($current_user->user_login).'&ts='.$timestamp.'&sig='.$sig.$termin.'" style="width: 100%; border: none;min-height:300px; height:100%;" scrolling="no" ></iframe>
 <script type="text/javascript">
   window.addEventListener(\'message\', function(e) {
+    if (!Array.isArray(e.data)) return;
     switch(e.data[0]) {
       case \'setIframeHeight\':
-        document.getElementById(\'superFrame\').height = e.data[1];
+        document.getElementById(\'superFrame\').style.height = e.data[1] + \'px\';
         break;
     }
   }, false);
